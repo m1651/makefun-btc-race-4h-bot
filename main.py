@@ -14,8 +14,8 @@ first bars of a window instead of waiting 120 minutes for a full window.
 
 RATCHET (dip sleeve, $100): the bot buys small dips and sells small bounces.
 It remembers the highest close seen since its last trade; when the close
-falls 4 bps under that high-water mark it buys $100, and it sells that $100
-when the close climbs 5 bps above the buy, or after 8 bars if the bounce
+falls 6 bps under that high-water mark it buys $100, and it sells that $100
+when the close climbs 6 bps above the buy, or after 10 bars if the bounce
 never comes. The mark ratchets up with the market, so the sleeve keeps
 trading in rising, falling and flat hours alike instead of going quiet once
 the price has run away from an old reference.
@@ -29,7 +29,7 @@ an order the replay would refuse for size. Every order caps its fill move
 from the latest close at 300 bps.
 
 Costs: a $100 round trip pays about 15 bps in fees, slippage and pool
-impact, so the dip sleeve's 4-in/5-out band is roughly break-even on its
+impact, so the dip sleeve's 6-in/6-out band is roughly break-even on its
 own; it is there to keep the bot trading through quiet hours, while the
 trend sleeve earns the money on the day's big moves.
 
@@ -57,9 +57,9 @@ TREND_ENTER_BPS = 50               # long when close this far above the mean
 TREND_EXIT_BPS = 70                # flat when close this far below the mean
 
 DIP_USD = 100_000_000              # $100 dip sleeve
-DIP_BUY_BPS = 4                    # buy this far under the high-water mark
-DIP_SELL_BPS = 5                   # sell this far above the dip buy
-DIP_MAX_BARS = 8                   # give up on the bounce after this many bars
+DIP_BUY_BPS = 6                    # buy this far under the high-water mark
+DIP_SELL_BPS = 6                   # sell this far above the dip buy
+DIP_MAX_BARS = 10                  # give up on the bounce after this many bars
 
 
 class Bot:
@@ -105,7 +105,7 @@ class Bot:
                 self.trend_on = True
         target = CORE_USD if self.trend_on else 0
 
-        # --- dip sleeve: buy 4 bps under the high-water mark, sell 5 bps up.
+        # --- dip sleeve: buy 6 bps under the high-water mark, sell 6 bps up.
         if self.dip_on:
             self.dip_bars += 1
             if close * BPS >= self.dip_entry * (BPS + DIP_SELL_BPS):
